@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic JS Logic Lab</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .app {
+            max-width: 900px;
+            width: 100%;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        hr {
+            margin: 25px 0;
+            border: 1px dashed #ccc;
+        }
+
+        /* Login overlay */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        #loginBox {
+            background: #fff;
+            padding: 40px 35px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        #loginBox input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        #loginBox button {
+            width: 100%;
+            padding: 10px;
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #loginBox button:hover {
+            background: #1a2a3a;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* Feature grid */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        .col {
+            flex: 1 1 200px;
+            background: #fafafa;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #eaeaea;
+        }
+        .col button {
+            padding: 6px 14px;
+            margin: 4px 4px 4px 0;
+            border: 1px solid #3498db;
+            background: #fff;
+            color: #3498db;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .col button:hover {
+            background: #3498db;
+            color: #fff;
+        }
+        .col button.danger {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        .col button.danger:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .col input[type="text"],
+        .col input[type="number"] {
+            padding: 6px;
+            width: 100%;
+            margin: 6px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #efefef;
+            padding: 4px 10px;
+            margin: 4px 0;
+            border-radius: 4px;
+        }
+        .todo-item button {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 10px;
+            cursor: pointer;
+        }
+        .badge {
+            display: inline-block;
+            background: #2c3e50;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        #calcResult {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div id="loginOverlay">
+        <div id="loginBox">
+            <h2>🔐 Login</h2>
+            <p style="font-size:0.9rem; color:#666; margin-bottom:12px;">Enter any username/password (or leave blank to test)</p>
+            <input type="text" id="loginUser" placeholder="Username" />
+            <input type="password" id="loginPass" placeholder="Password" />
+            <button id="loginBtn">Sign In</button>
+            <div id="loginError" class="error"></div>
+        </div>
+    </div>
+
+    <div class="app" id="mainApp">
+
+        <h1>🧪 JavaScript Logic Playground</h1>
+        <p style="color:#555; margin-bottom:10px;">
+            Demonstrates: <strong>Login</strong> · <strong>Counter</strong> · <strong>To‑Do</strong> · <strong>Calculator</strong> · <strong>Theme Toggle</strong>
+        </p>
+        <hr />
+
+        <div class="col">
+            <h2>🔢 Counter</h2>
+            <p style="font-size:2.2rem; font-weight:bold;" id="counterDisplay">0</p>
+            <button id="incBtn">➕ Increment</button>
+            <button id="decBtn">➖ Decrement</button>
+            <button id="resetBtn" class="danger">↺ Reset</button>
+        </div>
+
+        <div class="col">
+            <h2>📝 To‑Do</h2>
+            <div style="display:flex; gap:6px;">
+                <input type="text" id="todoInput" placeholder="Add task..." />
+                <button id="addTodoBtn">Add</button>
+            </div>
+            <div id="todoList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="col">
+            <h2>🧮 Calculator</h2>
+            <input type="number" id="num1" placeholder="Number 1" />
+            <input type="number" id="num2" placeholder="Number 2" />
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin:8px 0;">
+                <button id="addCalc">➕ Add</button>
+                <button id="subCalc">➖ Sub</button>
+                <button id="mulCalc">✖ Mul</button>
+                <button id="divCalc">➗ Div</button>
+            </div>
+            <div id="calcResult">Result: —</div>
+        </div>
+
+        <div class="col" style="flex:1 1 100%;">
+            <h2>🎨 Theme Toggle</h2>
+            <button id="themeBtn">🌙 Toggle Dark Mode</button>
+            <p style="margin-top:6px; font-size:0.9rem; color:#666;">
+                Current theme: <span id="themeStatus">Light</span>
+            </p>
+        </div>
+
+        <hr />
+
+        <div style="background:#eaf2f8; padding:12px 18px; border-radius:6px;">
+            <p id="greetingMsg" style="font-weight:bold;">👋 Welcome, Guest!</p>
+            <button id="changeNameBtn">✏️ Change Name</button>
+        </div>
+
+        <footer>
+            Built with ❤️ · HTML · CSS · JS (all logic in one page)
+        </footer>
+    </div>
+
+    <script>
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginUser = document.getElementById('loginUser');
+        const loginPass = document.getElementById('loginPass');
+        const loginError = document.getElementById('loginError');
+        const mainApp = document.getElementById('mainApp');
+
+        mainApp.classList.add('hidden');
+
+        loginBtn.addEventListener('click', function() {
+            const user = loginUser.value.trim();
+            const pass = loginPass.value.trim();
+
+            if (user === '' || pass === '') {
+                loginError.textContent = '⚠️ Please fill in both fields.';
+                return;
+            }
+
+            loginError.textContent = '';
+            loginOverlay.style.display = 'none';
+            mainApp.classList.remove('hidden');
+
+            document.getElementById('greetingMsg').textContent = `👋 Welcome, ${user}!`;
+        });
+
+        loginPass.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+        loginUser.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+
+        let counter = 0;
+        const counterDisplay = document.getElementById('counterDisplay');
+
+        document.getElementById('incBtn').addEventListener('click', function() {
+            counter++;
+            counterDisplay.textContent = counter;
+        });
+
+        document.getElementById('decBtn').addEventListener('click', function() {
+            counter--;
+            counterDisplay.textContent = counter;
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            counter = 0;
+            counterDisplay.textContent = counter;
+        });
+
+        const todoInput = document.getElementById('todoInput');
+        const addTodoBtn = document.getElementById('addTodoBtn');
+        const todoList = document.getElementById('todoList');
+
+        let tasks = [];
+
+        function renderTodos() {
+            todoList.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const div = document.createElement('div');
+                div.className = 'todo-item';
+                div.innerHTML = `
+                    <span>${task}</span>
+                    <button data-index="${index}">✕</button>
+                `;
+                todoList.appendChild(div);
+            });
+
+            document.querySelectorAll('.todo-item button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.getAttribute('data-index'));
+                    tasks.splice(idx, 1);
+                    renderTodos();
+                });
+            });
+        }
+
+        addTodoBtn.addEventListener('click', function() {
+            const text = todoInput.value.trim();
+            if (text === '') {
+                alert('Please enter a task.');
+                return;
+            }
+            tasks.push(text);
+            todoInput.value = '';
+            renderTodos();
+        });
+
+        todoInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') addTodoBtn.click();
+        });
+
+        const num1 = document.getElementById('num1');
+        const num2 = document.getElementById('num2');
+        const calcResult = document.getElementById('calcResult');
+
+        function compute(operation) {
+            const a = parseFloat(num1.value);
+            const b = parseFloat(num2.value);
+            if (isNaN(a) || isNaN(b)) {
+                calcResult.textContent = '⚠️ Please enter valid numbers.';
+                return;
+            }
+            let result;
+            switch (operation) {
+                case 'add': result = a + b; break;
+                case 'sub': result = a - b; break;
+                case 'mul': result = a * b; break;
+                case 'div':
+                    if (b === 0) {
+                        calcResult.textContent = '❌ Cannot divide by zero!';
+                        return;
+                    }
+                    result = a / b;
+                    break;
+                default: return;
+            }
+            calcResult.textContent = `Result: ${result}`;
+        }
+
+        document.getElementById('addCalc').addEventListener('click', function() { compute('add'); });
+        document.getElementById('subCalc').addEventListener('click', function() { compute('sub'); });
+        document.getElementById('mulCalc').addEventListener('click', function() { compute('mul'); });
+        document.getElementById('divCalc').addEventListener('click', function() { compute('div'); });
+
+        let isDark = false;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeStatus = document.getElementById('themeStatus');
+
+        themeBtn.addEventListener('click', function() {
+            isDark = !isDark;
+            if (isDark) {
+                document.body.style.background = '#1e1e2f';
+                document.body.style.color = '#eee';
+                document.querySelector('.app').style.background = '#2a2a40';
+                document.querySelector('.app').style.color = '#eee';
+                document.querySelectorAll('.col').forEach(el => {
+                    el.style.background = '#3a3a5a';
+                    el.style.borderColor = '#555';
+                });
+                document.getElementById('themeStatus').textContent = 'Dark';
+                themeBtn.textContent = '☀️ Toggle Light Mode';
+            } else {
+                document.body.style.background = '#f4f4f4';
+                document.body.style.color = '#000';
+                document.querySelector('.app').style.background = '#fff';
+                document.querySelector('.app').style.color = '#000';
+                document.querySelectorAll('.col').forEach(el => {
+                    el.style.background = '#fafafa';
+                    el.style.borderColor = '#eaeaea';
+                });
+                document.getElementById('themeStatus').textContent = 'Light';
+                themeBtn.textContent = '🌙 Toggle Dark Mode';
+            }
+        });
+
+        document.getElementById('changeNameBtn').addEventListener('click', function() {
+            const newName = prompt('Enter your new name:');
+            if (newName !== null && newName.trim() !== '') {
+                document.getElementById('greetingMsg').textContent = `👋 Welcome, ${newName.trim()}!`;
+            } else if (newName !== null) {
+                alert('Name cannot be empty.');
+            }
+        });
+
+        console.log(`🕒 Page loaded at: ${new Date().toLocaleTimeString()}`);
+
+        console.log('✅ All JavaScript logic is running!');
+    </script>
+</body>
+</html>

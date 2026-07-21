@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ElectroShop — Your one-stop shop for premium electronics.">
+  <title>ElectroShop — Premium Electronics Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="login-overlay">
+    <div class="login-card">
+      <h2>ElectroShop</h2>
+      <p>Sign in to start shopping</p>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="login-btn">Login</button>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <nav>
+      <div class="nav-brand"><span>Electro</span>Shop</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li>
+          <div class="cart-wrapper" id="cart-icon">
+            🛒
+            <span class="cart-badge" id="cart-badge">0</span>
+            <div class="cart-dropdown" id="cart-dropdown">
+              <h4>Your Cart</h4>
+              <ul id="cart-list">
+                <li class="cart-empty">Cart is empty</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="hero" id="home">
+      <h1>Premium <span>Electronics</span> Store</h1>
+      <p>Discover the latest gadgets at unbeatable prices</p>
+    </section>
+
+    <h2 class="section-title" id="products">Our <span>Products</span></h2>
+    <section class="product-grid" id="product-grid"></section>
+
+    <footer>&copy; 2026 ElectroShop. Built for OST Lab Practical.</footer>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ElectroShop — Checkout & Invoice">
+  <title>ElectroShop — Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav>
+    <div class="nav-brand"><span>Electro</span>Shop</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Products</a></li>
+    </ul>
+  </nav>
+
+  <div class="checkout-container">
+    <h1>🧾 Your <span>Invoice</span></h1>
+
+    <table class="bill-table" id="bill-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="bill-body"></tbody>
+    </table>
+
+    <div class="bill-summary" id="bill-summary"></div>
+
+    <div style="text-align: center;">
+      <a href="index.html" class="btn-back">← Continue Shopping</a>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 ElectroShop. Built for OST Lab Practical.</footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
